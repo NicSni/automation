@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+
 config="config/database.conf"
 mkdir -p backups || exit 1
 sed -i.bak 's/^log_level=.*/log_level=WARNING/' "$config" || exit 1

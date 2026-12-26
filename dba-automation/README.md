@@ -12,5 +12,22 @@ Alla data, loggar och konfigurationsvärden är fiktiva. Ingen databashanterare 
 ## Körinstruktioner
 Komplettera denna del med instruktioner för dina egna skript och playbooks under kursen.
 Kör kommandon från projektets rotkatalog om inget annat anges.
+--------------------------------------------------------------
 
+Enable backup-script:
+Path: dba-automation/scripts/config.sh
+Run from dba-automation.
+
+
+
+
+
+
+Placeholder
+
+
+
+
+
+---------------------------------------------------------------
 Publicera aldrig autentiseringsuppgifter, känslig information eller verkliga personuppgifter.
