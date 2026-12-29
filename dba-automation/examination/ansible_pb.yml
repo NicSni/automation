@@ -1,0 +1,21 @@
+name: Examination playbook
+  hosts: local
+  gather_facts: false
+  vars:
+    logs_path: "{{ playbook_dir }}/../logs/???"
+    config_path: "{{ playbook_dir }}/../config/database.conf"
+    backup_mode: '0750'
+    config_mode: '0640'
+  tasks:
+    - name: Create demo backup directory
+      ansible.builtin.file:
+        path: "{{ logs_path }}"
+        state: directory
+        mode: "{{ backup_mode }}"
+
+    - name: Configure log level
+      ansible.builtin.lineinfile:
+        path: "{{ config_path }}"
+        regexp: '^log_level='
+        line: "log_level={{ log_level }}"
+        mode: "{{ config_mode }}"

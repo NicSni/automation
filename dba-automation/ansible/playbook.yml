@@ -1,0 +1,25 @@
+- name: placeholder playbook
+  hosts: local
+  gather_facts: false
+  vars:
+    backup_path: "{{ playbook_dir }}/../backups/demo-managed"
+    config_path: "{{ playbook_dir }}/../config/database.conf"
+    backup_mode: '0750'
+    config_mode: '0640'
+ 
+  tasks: 
+# config for max connections   
+  - name: Config max connections change
+    ansible.builtin.lineinfile:
+      path: "{{ config__path }}"
+      regexp: '^max_connections='
+      line: 'max_connections=150'
+      mode: "{{ config_mode }}"
+#backup dir
+  - name:   
+    ansible.builtin.file:
+      path: backups/demo-managed
+      stat
+#backup dir
+#backup dire: directory
+       mode: '0750'
